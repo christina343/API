@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon</title>
+
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffcb05, #3b4cca);
+            font-family: Arial, sans-serif;
+        }
+
+        center{
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 320px;
+        }
+
+        input{
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #3b4cca;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input:focus{
+            border-color: #ffcb05;
+        }
+
+        button{
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background-color: #3b4cca;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #2a348f;
+            transform: translateY(-2px);
+        }
+
+        #pokiimg{
+            width: 180px;
+            height: 180px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <input type="text" id="pokiname" placeholder="Enter pokemon name">
+        <button onclick="pokidata()">Submit</button>
+        <br>
+        <img id="pokiimg" src="" alt="Pokemon Image" style="display:none;">
+    </center>
+
+    <script>
+        async function pokidata(params) {
+            try {
+                const pokiname= document.getElementById("pokiname").value;
+                const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokiname}`);
+                const data = await response.json();
+                console.log(data);
+                const pokisprites=data.sprites.front_default;
+                document.getElementById("pokiimg").src = pokisprites;
+                document.getElementById("pokiimg").style.display = "block";
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        }
+    </script>
+</body>
+</html>
